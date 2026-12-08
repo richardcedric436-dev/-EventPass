@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EventPass : découvrez et réservez vos billets pour les meilleurs événements.">
+  <title>EventPass | Billetterie officielle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#">EVENT<span>PASS</span></a>
+  <nav>
+    <a href="#home">Accueil</a>
+    <a href="#events">Événements</a>
+    <a href="#about">À propos</a>
+  </nav>
+  <button class="cart-button" onclick="openCart()">
+    Mon panier <span id="cart-count">0</span>
+  </button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="eyebrow">VOTRE PROCHAINE EXPÉRIENCE COMMENCE ICI</span>
+    <h1>Vivez les moments<br>qui <span>comptent.</span></h1>
+    <p>Concerts, festivals, sport et spectacles. Trouvez votre prochain événement et réservez vos billets en quelques clics.</p>
+    <a class="primary-button" href="#events">Explorer les événements →</a>
+  </div>
+</section>
+
+<section class="features">
+  <div>🎟️ <strong>Billets en ligne</strong><small>Réservation simplifiée</small></div>
+  <div>🔒 <strong>Paiement sécurisé</strong><small>Via Stripe Checkout</small></div>
+  <div>⚡ <strong>Réservation rapide</strong><small>En quelques clics</small></div>
+</section>
+
+<section class="events-section" id="events">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">LE PROGRAMME</span>
+      <h2>Découvrez les événements</h2>
+    </div>
+    <span class="event-counter" id="event-counter"></span>
+  </div>
+
+  <div class="filters">
+    <input id="search" type="search" placeholder="🔎 Rechercher un événement..." oninput="renderEvents()">
+    <select id="category" onchange="renderEvents()">
+      <option value="Tous">Toutes les catégories</option>
+      <option value="Concert">Concerts</option>
+      <option value="Festival">Festivals</option>
+      <option value="Sport">Sport</option>
+      <option value="Spectacle">Spectacles</option>
+      <option value="Soirée">Soirées</option>
+    </select>
+  </div>
+
+  <div class="event-grid" id="event-grid"></div>
+</section>
+
+<section class="about" id="about">
+  <span class="eyebrow">POURQUOI EVENTPASS ?</span>
+  <h2>Les meilleurs événements,<br>au même endroit.</h2>
+  <p>Une expérience simple pour découvrir les événements qui vous passionnent et réserver vos places.</p>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#">EVENT<span>PASS</span></a>
+  <p>© 2026 EventPass. Tous droits réservés.</p>
+  <p>Contact : contact@eventpass.fr</p>
+</footer>
+
+<div class="overlay" id="cart-modal">
+  <div class="modal">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>Votre panier</h2>
+    <div id="cart-items"></div>
+    <div class="total">Total : <strong id="cart-total">0,00 €</strong></div>
+    <button class="primary-button full" onclick="checkout()">Continuer vers le paiement sécurisé</button>
+    <p class="notice" id="checkout-message"></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
